@@ -132,58 +132,39 @@ By the end of this course, you will be able to:
 ```
 Redesigned-Course/
 ├── Module-1-Foundations/
-│   ├── README.md                          # Module overview & concepts
-│   ├── 01-iac-fundamentals.md             # IaC theory
-│   ├── 02-terraform-basics.md             # Terraform architecture
-│   ├── 03-hcl-syntax-guide.md             # HCL reference
+│   ├── README.md
+│   ├── 01-iac-fundamentals.md
+│   ├── 02-terraform-architecture.md
+│   ├── 03-hcl-syntax-complete.md
+│   ├── 04-aws-provider-setup.md
+│   ├── 05-first-ec2.md
 │   ├── Examples/
-│   │   ├── 01-simple-ec2.tf               # Basic EC2
-│   │   ├── 02-ec2-with-vpc.tf             # EC2 + networking
-│   │   ├── 03-complete-project/           # Full working project
-│   │   └── variables.tf, outputs.tf, etc.
+│   │   ├── 01-simple-ec2/
+│   │   ├── 02-ec2-with-vpc/
+│   │   └── 03-complete-web-server/
 │   ├── Labs/
-│   │   ├── lab-1-basic-ec2.md             # Challenge
-│   │   └── solutions/                     # Solutions
 │   └── Cheat-Sheets/
-│       ├── hcl-syntax.md
-│       ├── terraform-cli.md
-│       └── aws-resources.md
 │
 ├── Module-2-Reusability/
 │   ├── README.md
 │   ├── 01-variables-locals-outputs.md
 │   ├── 02-functions-conditionals.md
-│   ├── 03-module-design-patterns.md
+│   ├── 03-modules-design-patterns.md
 │   ├── 04-terraform-registry.md
 │   ├── Examples/
-│   │   ├── simple-module/                 # Basic module
-│   │   ├── vpc-module/                    # Complex module
-│   │   ├── multi-environment/             # dev/staging/prod
-│   │   └── module-composition/            # Nested modules
 │   ├── Labs/
-│   │   ├── lab-2-create-module.md
-│   │   └── lab-3-multi-env.md
 │   └── Cheat-Sheets/
-│       └── module-patterns.md
 │
 ├── Module-3-Collaboration-Security/
 │   ├── README.md
 │   ├── 01-backends-overview.md
-│   ├── 02-s3-dynamodb-setup.md
+│   ├── 02-s3-dynamodb-backend.md
 │   ├── 03-state-management.md
 │   ├── 04-secrets-vault.md
-│   ├── 05-git-workflows.md
-│   ├── 06-team-collaboration.md
+│   ├── 05-team-workflows.md
 │   ├── Examples/
-│   │   ├── s3-backend-setup/
-│   │   ├── dynamodb-lock-config/
-│   │   ├── vault-integration/
-│   │   └── state-migration/
 │   ├── Labs/
-│   │   ├── lab-4-backend-setup.md
-│   │   └── lab-5-vault-integration.md
 │   └── Cheat-Sheets/
-│       └── state-commands.md
 │
 ├── Module-4-Advanced-Operations/
 │   ├── README.md
@@ -191,34 +172,23 @@ Redesigned-Course/
 │   ├── 02-lifecycle-meta-arguments.md
 │   ├── 03-import-refactoring.md
 │   ├── 04-drift-detection.md
-│   ├── 05-debugging-strategies.md
-│   ├── 06-performance-cost.md
+│   ├── 05-debugging.md
 │   ├── Examples/
-│   │   ├── provisioner-examples/
-│   │   ├── lifecycle-patterns/
-│   │   ├── import-tutorial/
-│   │   └── multi-tier-app/
 │   ├── Labs/
-│   │   ├── lab-6-provisioners.md
-│   │   ├── lab-7-drift-detection.md
-│   │   └── lab-8-capstone-project.md
 │   └── Cheat-Sheets/
-│       └── advanced-commands.md
 │
 ├── Common/
-│   ├── COMMON-GOTCHAS.md                  # Cross-module pitfalls
-│   ├── BEST-PRACTICES.md                  # Industry standards
-│   ├── PRODUCTION-CHECKLIST.md            # Pre-deployment review
-│   ├── TROUBLESHOOTING-GUIDE.md           # Common issues & fixes
-│   ├── AWS-COST-OPTIMIZATION.md           # Cost-saving tips
-│   └── INTERVIEW-PREP.md                  # Q&A for interviews
+│   ├── COMMON-GOTCHAS.md
+│   ├── BEST-PRACTICES.md
+│   ├── PRODUCTION-CHECKLIST.md
+│   ├── TROUBLESHOOTING-GUIDE.md
+│   └── INTERVIEW-PREP.md
 │
 └── Capstone-Project/
-    ├── README.md                          # Project brief
-    ├── Architecture-Diagram.md            # Visual architecture
-    ├── Requirements.md                    # What to build
-    ├── solution/                          # Complete solution
-    └── checklist.md                       # Self-evaluation
+    ├── README.md
+    ├── requirements.md
+    ├── architecture.md
+    └── solution/
 ```
 
 ---
@@ -230,192 +200,25 @@ Redesigned-Course/
 - Terraform 1.5+ installed
 - AWS CLI configured
 - Basic Linux/shell knowledge
-- Git installed
 
 ### Getting Started
 
 ```bash
-# Clone the repository
 git clone https://github.com/bhanubilla/terraform-zero-to-hero.git
 cd terraform-zero-to-hero
-
-# Checkout the course-redesign branch
 git checkout course-redesign
-
-# Navigate to Module 1
 cd Redesigned-Course/Module-1-Foundations
-
-# Read the main README
 cat README.md
 ```
 
 ---
 
-## 📊 Course Roadmap & Progression
-
-```
-Day 1                    Day 2-3                Day 3-4              Day 4+
-┌─────────────┐      ┌─────────────┐      ┌─────────────┐      ┌─────────────┐
-│  MODULE 1   │      │  MODULE 2   │      │  MODULE 3   │      │  MODULE 4   │
-│ Foundations │ ──→  │ Reusability │ ──→  │Collaboration│ ──→  │  Advanced   │
-└─────────────┘      └─────────────┘      └─────────────┘      └─────────────┘
-    ↓                     ↓                     ↓                    ↓
-  Deploy EC2       Build Modules          Team Setup          Production Ready
-  Learn HCL        Multi-env              Secure State        Complex Scenarios
-  Understand       Parameterize           Vault               Drift & Import
-  State            Registry               Git Workflows       Cost Optimize
-```
-
----
-
-## 📖 How to Use This Course
-
-### For Self-Paced Learning
-1. **Read** the module README for conceptual overview
-2. **Study** the individual lesson files (theory + diagrams)
-3. **Follow** the Examples (run them locally with your AWS account)
-4. **Complete** the Labs to validate understanding
-5. **Review** the Cheat Sheets as reference
-
-### For Group Training
-1. **Module 1**: Full day workshop with hands-on EC2 deployment
-2. **Module 2**: Half-day on modules, half-day on multi-env setup
-3. **Module 3**: Full day on backends, security, and collaboration
-4. **Module 4**: Full day on advanced patterns and capstone project
-
-### For Verification
-- Complete all 8 labs
-- Pass the capstone project requirements
-- Review the production checklist
-- Reference common gotchas and best practices
-
----
-
-## 🎓 Prerequisites & Setup
-
-### System Requirements
-- **OS**: macOS, Linux, or Windows (WSL2)
-- **Terraform**: v1.5.0 or higher
-- **AWS CLI**: v2.x
-- **Git**: v2.30 or higher
-- **Memory**: 4GB minimum
-- **Storage**: 10GB available
-
-### Initial Setup (5 minutes)
-
-```bash
-# 1. Verify Terraform installation
-terraform version
-
-# 2. Configure AWS credentials
-aws configure
-
-# 3. Verify AWS access
-aws sts get-caller-identity
-
-# 4. Clone the course
-git clone https://github.com/bhanubilla/terraform-zero-to-hero.git
-cd terraform-zero-to-hero/Redesigned-Course
-```
-
----
-
-## 💡 Key Differences from Original Course
-
-| Aspect | Original (8 days) | Redesigned (4 modules) | Benefit |
-|--------|-------------------|----------------------|---------|
-| **Duration** | 8 sequential days | 4 focused modules | 50% time savings |
-| **State Coverage** | Day 1 + Day 4 | Integrated in Module 3 | Eliminate repetition |
-| **Progression** | Topic-based | Pattern-based | Deeper expertise |
-| **Hands-on** | Isolated examples | Integrated projects | Real-world context |
-| **Labs** | Implicit | Explicit with solutions | Clear validation |
-| **Gotchas** | Scattered | Dedicated section | Prevent mistakes |
-| **Reference** | Limited | Comprehensive cheat sheets | Quick lookup |
-| **Production** | Partial | Complete checklist | Deploy confidently |
-
----
-
 ## 📞 Support & Resources
 
-### Official Documentation
 - [Terraform Official Docs](https://www.terraform.io/docs)
 - [AWS Terraform Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
-- [Terraform CLI Docs](https://www.terraform.io/cli/commands)
-
-### Community
-- [HashiCorp Community Forum](https://discuss.hashicorp.com/c/terraform/)
-- [Stack Overflow - Terraform Tag](https://stackoverflow.com/questions/tagged/terraform)
-- [Terraform GitHub Issues](https://github.com/hashicorp/terraform/issues)
-
-### Course Support
-- Check COMMON-GOTCHAS.md for similar issues
-- Review TROUBLESHOOTING-GUIDE.md for solutions
-- Check lab solutions if stuck
-- Reference the Cheat Sheets
+- [HashiCorp Community](https://discuss.hashicorp.com/c/terraform/)
 
 ---
 
-## 🎯 Success Metrics
-
-You'll know you've mastered Terraform when you can:
-
-- [ ] Deploy multi-tier applications with Terraform
-- [ ] Design reusable, maintainable modules
-- [ ] Set up remote state with team collaboration
-- [ ] Implement security best practices (secrets, IAM, encryption)
-- [ ] Manage multiple environments from single codebase
-- [ ] Debug and troubleshoot Terraform issues
-- [ ] Optimize for cost and performance
-- [ ] Handle production incidents and drift
-- [ ] Migrate existing infrastructure to Terraform
-- [ ] Explain Terraform architecture and decisions
-
----
-
-## 📝 Course Completion Certificate
-
-Upon completing all modules, labs, and the capstone project, you'll have:
-
-✅ Hands-on experience with production Terraform  
-✅ Understanding of infrastructure patterns  
-✅ Knowledge of team collaboration workflows  
-✅ Experience with AWS infrastructure at scale  
-✅ Portfolio project to showcase your skills  
-
----
-
-## 🔄 Course Updates
-
-This course is continuously updated with:
-- Latest Terraform versions
-- New AWS services
-- Community feedback
-- Production patterns
-- Cost optimization tips
-
-**Last Updated**: 2025  
-**Terraform Version**: 1.5+  
-**AWS Provider**: Latest
-
----
-
-## 📜 License
-
-This course material is provided as-is for educational purposes.
-
----
-
-## 🚀 Ready to Begin?
-
-Choose your starting point:
-
-- **Absolute Beginner?** → [Module 1: Foundations](./Redesigned-Course/Module-1-Foundations/README.md)
-- **Some Experience?** → [Module 2: Reusability](./Redesigned-Course/Module-2-Reusability/README.md)
-- **Team Lead?** → [Module 3: Collaboration](./Redesigned-Course/Module-3-Collaboration-Security/README.md)
-- **Advanced User?** → [Module 4: Advanced Operations](./Redesigned-Course/Module-4-Advanced-Operations/README.md)
-- **Want Full Project?** → [Capstone Project](./Capstone-Project/README.md)
-
----
-
-**Happy Learning! 🎉**
-
+**Ready to start? Begin with [Module 1: Foundations](./Redesigned-Course/Module-1-Foundations/README.md)** 🎉
